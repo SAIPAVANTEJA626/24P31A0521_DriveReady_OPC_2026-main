@@ -6,7 +6,7 @@
 [![Google Gemini](https://img.shields.io/badge/LLM-Google%20Gemini-blue.svg)](https://ai.google.dev/)
 [![Jupyter](https://img.shields.io/badge/Jupyter-Notebooks-orange.svg)](https://jupyter.org/)
 
-Hands-on repository tracking the progressive architecture of autonomous LLM agents — from single API calls and safety guardrails to composable LCEL chains, tool execution loops, LangGraph thread memory, and vector-backed RAG knowledge retrieval.
+Hands-on repository tracking the progressive architecture of autonomous LLM agents — from single API calls and safety guardrails to composable LCEL chains, tool execution loops, LangGraph workflows, vector-backed RAG, and human-approved order processing.
 
 ---
 
@@ -20,6 +20,7 @@ Hands-on repository tracking the progressive architecture of autonomous LLM agen
 | **Day 4** | **Tool Calling, Structured Outputs & Persistent Logs**<br>LangChain `@tool`, Pydantic Schemas, Sheets Logging & Execution Traces | [📖 Day 4 Guide](DAY4/README.md) | [💻 Day 4 Notebook](DAY4/task.ipynb) |
 | **Day 5** | **Thread Memory, ChromaDB RAG & PDF Extraction**<br>LangGraph `InMemorySaver`, Vector Search, Semantic FAQs & PDF RAG | [📖 Day 5 Guide](DAY5/README.md) | [💻 Day 5 Notebook](DAY5/task.ipynb) |
 | **Day 6** | **Workflows, Intent Routing & LangGraph State Machines**<br>StateGraph, Focused Specialist Agents, Intent Router & Post-Order Review | [📖 Day 6 Guide](DAY6/README.md) | [💻 Day 6 Notebook](DAY6/task.ipynb) |
+| **Day 7** | **LangGraph Workflows & Human-in-the-Loop Approval**<br>Interrupts, structured order extraction & approval-gated persistence | [📖 Day 7 Guide](DAY7/README.md) | [💻 Day 7 App](DAY7/app.py) |
 
 ---
 
@@ -83,10 +84,18 @@ Hands-on repository tracking the progressive architecture of autonomous LLM agen
 │   ├── story_rag.pdf             # Multi-paragraph PDF document for vector extraction
 │   ├── tests.csv                 # 18-query sign-off evaluation test suite
 │   └── brightpage_orders.csv     # Local persistent order log for BrightPage Stationery
-└── DAY6/
-    ├── README.md                 # Detailed Day 6 LangGraph & Workflow guide
-    ├── task.ipynb                # StateGraph, specialist agents & review node notebook
-    ├── brightpage_router_graph.png # Rendered Mermaid router workflow diagram
-    ├── brightpage_extended_graph.png # Rendered Mermaid 4-branch extended graph
-    └── brightpage_orders.csv     # Persistent CSV worksheet for stationery orders
+├── DAY6/
+│   ├── README.md                 # Detailed Day 6 LangGraph & Workflow guide
+│   ├── task.ipynb                # StateGraph, specialist agents & review node notebook
+│   ├── brightpage_router_graph.png # Rendered Mermaid router workflow diagram
+│   ├── brightpage_extended_graph.png # Rendered Mermaid 4-branch extended graph
+│   └── brightpage_orders.csv     # Persistent CSV worksheet for stationery orders
+└── DAY7/
+    ├── README.md                 # Detailed Day 7 LangGraph and approval guide
+    ├── app.py                    # Customer/owner terminal interaction and interrupt resume
+    ├── graph.py                  # Order extraction and approval-gated LangGraph workflow
+    ├── tools.py                  # Groq model setup, bakery menu, and order persistence
+    ├── requirements.txt          # Day 7 Python dependencies
+    └── tests/
+        └── test.csv              # Five sample order and policy prompts
 ```
