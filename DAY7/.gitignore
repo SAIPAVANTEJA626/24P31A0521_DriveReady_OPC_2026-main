@@ -1,0 +1,8 @@
+.env
+.venv/
+agenticai/
+__pycache__/
+credentials.json
+.secrets_backup/
+data/
+*.zip
