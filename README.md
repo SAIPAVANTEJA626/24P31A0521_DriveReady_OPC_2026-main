@@ -21,6 +21,7 @@ Hands-on repository tracking the progressive architecture of autonomous LLM agen
 | **Day 5** | **Thread Memory, ChromaDB RAG & PDF Extraction**<br>LangGraph `InMemorySaver`, Vector Search, Semantic FAQs & PDF RAG | [📖 Day 5 Guide](DAY5/README.md) | [💻 Day 5 Notebook](DAY5/task.ipynb) |
 | **Day 6** | **Workflows, Intent Routing & LangGraph State Machines**<br>StateGraph, Focused Specialist Agents, Intent Router & Post-Order Review | [📖 Day 6 Guide](DAY6/README.md) | [💻 Day 6 Notebook](DAY6/task.ipynb) |
 | **Day 7** | **LangGraph Workflows & Human-in-the-Loop Approval**<br>Interrupts, structured order extraction & approval-gated persistence | [📖 Day 7 Guide](DAY7/README.md) | [💻 Day 7 App](DAY7/app.py) |
+| **Day 8** | **An AI Workforce with a Supervisor**<br>Supervisor routing, specialist agents, bakery tools & owner-approved order execution | [📖 Day 8 Guide](DAY8/README.md) | [💻 Day 8 App](DAY8/app.py) |
 
 ---
 
@@ -90,12 +91,19 @@ Hands-on repository tracking the progressive architecture of autonomous LLM agen
 │   ├── brightpage_router_graph.png # Rendered Mermaid router workflow diagram
 │   ├── brightpage_extended_graph.png # Rendered Mermaid 4-branch extended graph
 │   └── brightpage_orders.csv     # Persistent CSV worksheet for stationery orders
-└── DAY7/
-    ├── README.md                 # Detailed Day 7 LangGraph and approval guide
-    ├── app.py                    # Customer/owner terminal interaction and interrupt resume
-    ├── graph.py                  # Order extraction and approval-gated LangGraph workflow
-    ├── tools.py                  # Groq model setup, bakery menu, and order persistence
-    ├── requirements.txt          # Day 7 Python dependencies
-    └── tests/
-        └── test.csv              # Five sample order and policy prompts
+├── DAY7/
+│   ├── README.md                 # Detailed Day 7 LangGraph and approval guide
+│   ├── app.py                    # Customer/owner terminal interaction and interrupt resume
+│   ├── graph.py                  # Order extraction and approval-gated LangGraph workflow
+│   ├── tools.py                  # Groq model setup, bakery menu, and order persistence
+│   ├── requirements.txt          # Day 7 Python dependencies
+│   └── tests/
+│       └── test.csv              # Five sample order and policy prompts
+└── DAY8/
+    ├── README.md                 # Detailed Day 8 supervisor and agent workflow guide
+    ├── agents.py                 # Sales, marketing, approval, and operations workers
+    ├── app.py                    # Terminal customer/owner interaction and graph resume
+    ├── team.py                   # Shared state, supervisor routing, and LangGraph definition
+    ├── tools.py                  # Groq model, bakery tools, ChromaDB FAQs, and CSV persistence
+    └── requirements.txt          # Day 8 Python dependencies
 ```
