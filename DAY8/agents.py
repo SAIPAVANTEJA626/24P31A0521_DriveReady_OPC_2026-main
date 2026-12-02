@@ -1,9 +1,10 @@
 import logging
+import re
 from typing import Literal, Optional
 from pydantic import BaseModel, Field
 from langchain.agents import create_agent
 from langgraph.types import interrupt
-from tools import llm, MENU, get_price, is_open, search_faq, save_order
+from tools import llm, MENU, HOURS, get_price, is_open, search_faq, save_order
 
 log = logging.getLogger("team")
 
@@ -26,7 +27,47 @@ When an order is complete, tell them the total and that the owner will confirm i
 sales_agent = create_agent(model=llm, tools=[get_price, is_open, search_faq], system_prompt=SALES_PROMPT)
 checker = llm.with_structured_output(OrderCheck)
 
+def customer_tool_reply(message: str) -> tuple[str, str] | None:
+    text = message.lower()
+    order_request = re.search(r"\b(order|ordering|buy|purchase|book|reserve)\b", text)
+    if order_request:
+        return None
+
+    if any(term in text for term in ("price", "cost", "how much", "pricing")):
+        item = next(
+            (item for item in sorted(MENU, key=len, reverse=True)
+             if item in text or f"{item}s" in text),
+            None,
+        )
+        if item:
+            match = re.search(r"\b\d+\b", text)
+            qty = int(match.group()) if match else 1
+            return "get_price", get_price.invoke({"item": item, "qty": qty})
+
+    if any(term in text for term in ("opening", "hours", "open", "closing", "close")):
+        day = next((day for day in HOURS if re.search(rf"\b{day}\b", text)), None)
+        if day:
+            return "is_open", is_open.invoke({"day": day})
+        return "is_open", "\n".join(
+            f"{day.title()}: {hours}" for day, hours in HOURS.items()
+        )
+
+    faq_terms = (
+        "delivery", "deliver", "payment", "upi", "cash", "cancel", "eggless",
+        "allergen", "nut", "storage", "fridge", "candle", "message on",
+        "discount", "bulk", "notice", "pickup", "photo cake", "custom design",
+    )
+    if any(term in text for term in faq_terms):
+        return "search_faq", search_faq.invoke({"question": message})
+    return None
+
 def sales(state: dict) -> dict:
+    direct_reply = customer_tool_reply(state["message"])
+    if direct_reply:
+        tool_name, reply = direct_reply
+        log.info("sales: answered with %s", tool_name)
+        return {"reply": reply, "done": state.get("done", []) + ["sales"]}
+
     result = sales_agent.invoke({"messages": [{"role": "user", "content": state["message"]}]})
     update = {"reply": result["messages"][-1].content, "done": state.get("done", []) + ["sales"]}
     check = checker.invoke(state["message"])
