@@ -22,12 +22,14 @@ Hands-on repository tracking the progressive architecture of autonomous LLM agen
 | **Day 6** | **Workflows, Intent Routing & LangGraph State Machines**<br>StateGraph, Focused Specialist Agents, Intent Router & Post-Order Review | [📖 Day 6 Guide](DAY6/README.md) | [💻 Day 6 Notebook](DAY6/task.ipynb) |
 | **Day 7** | **LangGraph Workflows & Human-in-the-Loop Approval**<br>Interrupts, structured order extraction & approval-gated persistence | [📖 Day 7 Guide](DAY7/README.md) | [💻 Day 7 App](DAY7/app.py) |
 | **Day 8** | **An AI Workforce with a Supervisor**<br>Supervisor routing, specialist agents, bakery tools & owner-approved order execution | [📖 Day 8 Guide](DAY8/README.md) | [💻 Day 8 App](DAY8/app.py) |
+| **Day 9** | **Production-Ready Agentic AI Ordering Assistant**<br>Order validation, human confirmation, Google Sheets persistence & notifications | [📖 Day 9 Guide](DAY9/README.md) | [💻 Day 9 App](DAY9/bot.py) |
 
 ---
 
 ## 🚀 Quickstart
 
 1. **Clone & Set Up Virtual Environment:**
+
    ```bash
    git clone https://github.com/harsha-medapati/24B11CS275_DriveReady_OPC_2026.git
    cd 24B11CS275_DriveReady_OPC_2026
@@ -37,17 +39,22 @@ Hands-on repository tracking the progressive architecture of autonomous LLM agen
    ```
 
 2. **Configure API Keys:**
+
    ```bash
    cp .env.example .env
    ```
+
    Add your keys inside `.env`:
+
    ```env
    GROQ_API_KEY=gsk_your_groq_api_key_here
    GOOGLE_API_KEY=your_gemini_api_key_here
    ```
+
    *(For Google Colab, add them under the **Secrets (🔑)** panel and toggle **Notebook access** to ON).*
 
 3. **Install Dependencies & Launch:**
+
    ```bash
    pip install langchain langchain-groq langchain-google-genai langgraph chromadb sentence-transformers pypdf gspread openai pydantic ipywidgets python-dotenv
    jupyter notebook
@@ -99,11 +106,28 @@ Hands-on repository tracking the progressive architecture of autonomous LLM agen
 │   ├── requirements.txt          # Day 7 Python dependencies
 │   └── tests/
 │       └── test.csv              # Five sample order and policy prompts
-└── DAY8/
-    ├── README.md                 # Detailed Day 8 supervisor and agent workflow guide
-    ├── agents.py                 # Sales, marketing, approval, and operations workers
-    ├── app.py                    # Terminal customer/owner interaction and graph resume
-    ├── team.py                   # Shared state, supervisor routing, and LangGraph definition
-    ├── tools.py                  # Groq model, bakery tools, ChromaDB FAQs, and CSV persistence
-    └── requirements.txt          # Day 8 Python dependencies
+├── DAY8/
+│   ├── README.md                 # Detailed Day 8 supervisor and agent workflow guide
+│   ├── agents.py                 # Sales, marketing, approval, and operations workers
+│   ├── app.py                    # Terminal customer/owner interaction and graph resume
+│   ├── team.py                   # Shared state, supervisor routing, and LangGraph definition
+│   ├── tools.py                  # Groq model, bakery tools, ChromaDB FAQs, and CSV persistence
+│   └── requirements.txt          # Day 8 Python dependencies
+└── DAY9/
+    ├── .env.example              # Environment variables template
+    ├── .gitignore                # Day 9 ignore rules
+    ├── README.md                 # Detailed Day 9 project documentation
+    ├── agents.py                 # Agent definitions and responsibilities
+    ├── bot.py                    # Customer ordering chatbot
+    ├── requirements.txt          # Day 9 Python dependencies
+    ├── team.py                   # Agent team and workflow coordination
+    └── tools.py                  # Bakery tools and integrations
 ```
+
+---
+
+## 🎯 Project Goal
+
+Progressively develop practical Agentic AI applications using modern LLM frameworks, tool integration, workflow orchestration, memory, retrieval-augmented generation, and human-approved execution.
+
+Each daily module builds on the previous concepts and demonstrates a step toward developing reliable, autonomous AI assistants.
