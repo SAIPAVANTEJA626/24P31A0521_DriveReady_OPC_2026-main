@@ -491,13 +491,13 @@ An order is not treated as confirmed merely because the customer requested it. C
 ## 1. Clone the Repository
 
 ```bash
-git clone https://github.com/harsha-medapati/24B11CS275_DriveReady_OPC_2026.git
+git clone https://github.com/SAIPAVANTEJA626/24P31A0521_DriveReady_OPC_2026-main.git
 ```
 
 ## 2. Navigate to the Project Folder
 
 ```bash
-cd 24B11CS275_DriveReady_OPC_2026
+cd 24P31A0521_DriveReady_OPC_2026-main
 ```
 
 ## 3. Create a Virtual Environment
@@ -550,7 +550,7 @@ python bot.py
 # 📂 Repository Structure
 
 ```text
-24P31A0521_DriveReady_OPC_2026/
+24P31A0521_DriveReady_OPC_2026-main/
 │
 ├── DAY1/
 │   ├── .env.example
@@ -665,7 +665,7 @@ Through this nine-day development journey, I gained practical experience in:
 
 **Repository Name:** `24P31A0521_DriveReady_OPC_2026`
 
-**GitHub:** [24P31A0521_DriveReady_OPC_2026](https://github.com/harsha-medapati/24B11CS275_DriveReady_OPC_2026)
+**GitHub:** [24P31A0521_DriveReady_OPC_2026](https://github.com/SAIPAVANTEJA626/24P31A0521_DriveReady_OPC_2026-main)
 
 **Development:** Nine-Day Agentic AI Workshop and Implementation Journey.
 
